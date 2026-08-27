@@ -1,74 +1,130 @@
-# 🛒 Grocery Store SQL Project
+# 🛒 Grocery Store Management — SQL Project
 
-A relational database project for a grocery store, built to practice database design and SQL-based business analysis. The project models suppliers, products, categories, employees, customers, and orders, then answers real-world business questions using SQL queries.
+## 📌 Problem Statement
 
-## 📌 Overview
+Retail and grocery businesses generate large volumes of transactional data every day — customer orders, product sales, supplier deliveries, and employee activity. Without a structured way to store and analyze this data, businesses struggle to answer basic but critical questions such as *who their best customers are, which products sell the most, which suppliers are most reliable, and how sales trend over time.*
 
-This project simulates a grocery store's backend database. It covers:
-- Designing a normalized relational schema with foreign key relationships
-- Cleaning and transforming raw data (e.g., fixing date formats)
-- Writing analytical SQL queries to derive business insights across customers, products, sales trends, suppliers, and employees
+The goal of this project is to **design and implement a relational database for a grocery store** that models the real-world relationships between suppliers, products, categories, customers, orders, and employees, and to **use SQL to extract actionable business insights** from that data — helping the store improve inventory planning, target high-value customers, evaluate employee performance, and identify top-performing products and suppliers.
+
+## 🧠 Domain Knowledge
+
+The **Retail and Grocery** domain involves the management of inventory, suppliers, customer orders, employees, and product categories. Effective data management in this domain enables a business to:
+
+- Track sales and revenue
+- Monitor product availability
+- Analyze customer and employee activity
+- Improve operational efficiency
+
+This project simulates a mini grocery store database where products, suppliers, customers, and orders interact, and uses SQL to perform data extraction, transformation, and business analysis.
 
 ## 🗂️ Database Schema
 
-The database (`Grocery`) consists of 7 tables:
+The database consists of **7 interrelated tables**:
 
-| Table | Description |
-|---|---|
-| `supplier` | Stores supplier details (ID, name, address) |
-| `categories` | Product category information |
-| `employees` | Employee records with hire dates |
-| `customers` | Customer details |
-| `products` | Product catalog, linked to suppliers and categories |
-| `orders` | Order-level data, linked to customers and employees |
-| `order_details` | Line-item details for each order (quantity, price) |
+| Table            | Description                                                        |
+|-------------------|---------------------------------------------------------------------|
+| `supplier`        | Stores information about the suppliers who provide products.        |
+| `categories`      | Contains product categories (e.g., Beverages, Snacks).              |
+| `employees`       | Records employees responsible for handling customer orders.         |
+| `customers`       | Contains customer details who place orders.                         |
+| `products`        | Holds product information, including price, supplier, and category. |
+| `orders`          | Logs customer orders handled by employees.                          |
+| `order_details`   | Stores line items for each order, including quantity and pricing.   |
 
 ### Entity Relationships
-- `products` → `supplier` (many-to-one)
-- `products` → `categories` (many-to-one)
-- `orders` → `customers` (many-to-one)
-- `orders` → `employees` (many-to-one)
-- `order_details` → `orders` (many-to-one)
-- `order_details` → `products` (many-to-one)
+- One-to-Many: `supplier` → `products`
+- One-to-Many: `categories` → `products`
+- One-to-Many: `products` → `order_details`
+- One-to-Many: `orders` → `order_details`
+- One-to-Many: `customers` → `orders`
+- One-to-Many: `employees` → `orders`
 
-All foreign keys use `ON UPDATE CASCADE` and `ON DELETE CASCADE`.
+*(See the ER diagram in the project document for the full visual schema.)*
 
-## 🧹 Data Cleaning
+## 🎯 Objectives
 
-- Converted the `OrderDate` column from text (`MM/DD/YYYY`) to a proper `DATE` type using `STR_TO_DATE` and `DATE_FORMAT`.
+- Design and implement a relational database for a grocery store.
+- Retrieve and manipulate data using SQL queries.
+- Perform data analysis for business insights such as top customers, best-selling products, and revenue trends.
+- Practice using joins, aggregations, subqueries, and filtering techniques.
 
-## 📊 Business Analysis
+## ❓ Analysis Questions Answered
 
-The project answers questions across six key areas:
+**1. Customer Insights**
+- How many unique customers have placed orders?
+- Which customers have placed the highest number of orders?
+- What is the total and average purchase value per customer?
+- Who are the top 5 customers by total purchase amount?
 
-1. **Customer Insights** — unique customers, top customers by order count and spend, average purchase value
-2. **Product Performance** — products per category, average price by category, best-selling products by quantity and revenue, sales by category/supplier
-3. **Sales & Order Trends** — total orders, average order value, busiest order dates, monthly trends, weekday vs. weekend patterns
-4. **Supplier Contribution** — supplier count, top suppliers by product count, average price, and revenue
-5. **Employee Performance** — orders handled per employee, total and average sales value per employee
-6. **Order Details Deep Dive** — quantity vs. price relationships, average quantity per product, unit price variation
+**2. Product Performance**
+- How many products exist in each category?
+- What is the average price of products by category?
+- Which products have the highest total sales volume (by quantity)?
+- What is the total revenue generated by each product?
+- How do product sales vary by category and supplier?
+
+**3. Sales and Order Trends**
+- How many orders have been placed in total?
+- What is the average value per order?
+- On which dates were the most orders placed?
+- What are the monthly trends in order volume and revenue?
+- How do order patterns vary across weekdays and weekends?
+
+**4. Supplier Contribution**
+- How many suppliers are there in the database?
+- Which supplier provides the most products?
+- What is the average price of products from each supplier?
+- Which suppliers contribute the most to total product sales (by revenue)?
+
+**5. Employee Performance**
+- How many employees have processed orders?
+- Which employees have handled the most orders?
+- What is the total sales value processed by each employee?
+- What is the average order value handled per employee?
+
+**6. Order Details Deep Dive**
+- What is the relationship between quantity ordered and total price?
+- What is the average quantity ordered per product?
+- How does the unit price vary across products and orders?
 
 ## 🛠️ Tech Stack
 
 - **Database:** MySQL
-- **Tools:** MySQL Workbench (or any MySQL-compatible client)
+- **Language:** SQL (DDL, DML, Joins, Aggregations, Subqueries, Date functions)
 
-## ▶️ How to Run
+## ⚙️ Key Implementation Notes
 
-1. Clone this repository.
-2. Open the `.sql` file in MySQL Workbench or your preferred client.
-3. Run the script top to bottom — it creates the `Grocery` database, tables, sample employee data, and then runs the analysis queries.
-4. Insert your own `supplier`, `categories`, `customers`, `products`, `orders`, and `order_details` data to fully populate the schema (only `employees` sample data is included).
+- Tables were created with primary keys and foreign keys using `ON UPDATE CASCADE` / `ON DELETE CASCADE` to maintain referential integrity.
+- The `OrderDate` column was initially loaded as text and later converted from `MM/DD/YYYY` string format to a proper `DATE` type using `STR_TO_DATE()` and `DATE_FORMAT()`.
+- Weekday vs. weekend order trends were derived using `DAYOFWEEK()`.
+- Monthly sales trends were derived using `MONTH()` on the order date.
 
-## 📁 File Structure
+## 📁 Repository Contents
 
 ```
-├── Grocery_store_Project.sql   # Full schema, data cleaning, and analysis queries
-└── README.md
+├── Grocery_store_Project.sql   # Full SQL script: schema creation, data load, and analysis queries
+└── README.md                   # Project documentation (this file)
 ```
 
-## 🚀 Future Improvements
+## 🚀 How to Run
 
-- Add sample data for all tables (suppliers, products, customers, orders, order details)
-- Build a dashboard (Power BI / Tableau) on top of the query outputs
-- Add stored procedures/views for the most-used analysis queries
+1. Install MySQL and open a client (MySQL Workbench / CLI).
+2. Run the script to create the database and tables:
+   ```sql
+   source Grocery_store_Project.sql;
+   ```
+3. Import/insert the supplier, categories, customers, products, orders, and order_details data.
+4. Run the analysis queries section by section to generate insights.
+
+## 📊 Key Business Insights (example takeaways)
+
+- Identifies top-spending customers for targeted loyalty programs.
+- Highlights best-selling products and categories to guide inventory decisions.
+- Surfaces the most valuable suppliers by revenue contribution.
+- Reveals monthly and weekday/weekend sales patterns to support staffing and promotions.
+- Ranks employees by orders handled and sales value processed.
+
+## 👤 Author
+
+**Tarak Reddy Dondapati**
+B.Tech CSE (Data Science) — Andhra Loyola Institute of Engineering and Technology
